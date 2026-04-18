@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed - QuikProf</title>
+</head>
+<body style="margin:0; padding:0; background:#f1f5f9; font-family: Arial, Helvetica, sans-serif;">
+
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f1f5f9; padding: 40px 16px;">
+    <tr>
+      <td align="center">
+        <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px; width:100%; background:#ffffff; border-radius:12px; overflow:hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.08);">
+
+          <!-- HEADER -->
+          <tr>
+            <td style="background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%); padding: 36px 40px; text-align:center; border-bottom: 3px solid #2563eb;">
+              <img src="https://www.quikprof.com/static/qplogo.png" alt="QuikProf" style="height:44px; margin-bottom:16px; display:block; margin-left:auto; margin-right:auto;">
+              <div style="display:inline-block; background:rgba(37,99,235,0.25); border:1px solid rgba(37,99,235,0.4); color:#93c5fd; font-size:10px; font-weight:bold; letter-spacing:0.2em; text-transform:uppercase; padding:4px 14px; border-radius:100px; margin-bottom:14px;">Order Confirmed</div>
+              <h1 style="color:#ffffff; margin:0; font-size:22px; font-weight:800; letter-spacing:0.05em;">Thank You for Your Order!</h1>
+              <p style="color:rgba(255,255,255,0.6); margin:8px 0 0; font-size:13px;">We've received your order and it's being processed.</p>
+            </td>
+          </tr>
+
+          <!-- ORDER ID BANNER -->
+          <tr>
+            <td style="background:#2563eb; padding:14px 40px; text-align:center;">
+              <span style="color:#ffffff; font-size:13px; font-weight:bold; letter-spacing:0.1em; text-transform:uppercase;">Order #{{ order.id }}</span>
+              &nbsp;&nbsp;<span style="color:rgba(255,255,255,0.5); font-size:11px;">{{ order.created_at|date:"d M Y, H:i" }} IST</span>
+            </td>
+          </tr>
+
+          <!-- BODY -->
+          <tr>
+            <td style="padding: 36px 40px;">
+
+              <p style="margin:0 0 24px; font-size:15px; color:#374151; line-height:1.6;">
+                Hi <strong>{{ order.full_name }}</strong>,<br>
+                Your order has been placed successfully. We'll send you a shipping update once your items are on the way.
+              </p>
+
+              <!-- ORDER ITEMS TABLE -->
+              <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:28px; border:1px solid #e5e7eb; border-radius:8px; overflow:hidden;">
+                <tr style="background:#f8fafc;">
+                  <th style="padding:10px 14px; text-align:left; font-size:10px; font-weight:bold; text-transform:uppercase; letter-spacing:0.1em; color:#6b7280; border-bottom:1px solid #e5e7eb;">Product</th>
+                  <th style="padding:10px 14px; text-align:center; font-size:10px; font-weight:bold; text-transform:uppercase; letter-spacing:0.1em; color:#6b7280; border-bottom:1px solid #e5e7eb; width:60px;">Qty</th>
+                  <th style="padding:10px 14px; text-align:right; font-size:10px; font-weight:bold; text-transform:uppercase; letter-spacing:0.1em; color:#6b7280; border-bottom:1px solid #e5e7eb; width:80px;">Price</th>
+                </tr>
+                {% for item in order.items.all %}
+                <tr style="border-bottom:1px solid #f3f4f6;">
+                  <td style="padding:12px 14px; font-size:13px; color:#374151;">{{ item.product.get_display_title }}</td>
+                  <td style="padding:12px 14px; text-align:center; font-size:13px; color:#374151;">{{ item.quantity }}</td>
+                  <td style="padding:12px 14px; text-align:right; font-size:13px; color:#374151;">&#8377;{{ item.price }}</td>
+                </tr>
+                {% endfor %}
+                {% if order.discount_amount > 0 %}
+                <tr>
+                  <td colspan="2" style="padding:8px 14px; font-size:13px; color:#16a34a;">Discount</td>
+                  <td style="padding:8px 14px; text-align:right; font-size:13px; color:#16a34a;">-&#8377;{{ order.discount_amount }}</td>
+                </tr>
+                {% endif %}
+                {% if order.shipping_amount > 0 %}
+                <tr>
+                  <td colspan="2" style="padding:8px 14px; font-size:13px; color:#374151;">Shipping</td>
+                  <td style="padding:8px 14px; text-align:right; font-size:13px; color:#374151;">&#8377;{{ order.shipping_amount }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                  <td colspan="2" style="padding:8px 14px; font-size:13px; color:#16a34a;">Shipping</td>
+                  <td style="padding:8px 14px; text-align:right; font-size:13px; color:#16a34a;">Free</td>
+                </tr>
+                {% endif %}
+                <tr>
+                  <td colspan="2" style="padding:8px 14px; font-size:13px; color:#374151;">GST (18%)</td>
+                  <td style="padding:8px 14px; text-align:right; font-size:13px; color:#374151;">&#8377;{{ order.gst_amount }}</td>
+                </tr>
+                <tr>
+                  <td colspan="2" style="padding:8px 14px; font-size:13px; color:#374151;">Logistics Charges</td>
+                  <td style="padding:8px 14px; text-align:right; font-size:13px; color:#374151;">&#8377;{{ order.logistics_amount }}</td>
+                </tr>
+                <tr style="background:#f8fafc; border-top:2px solid #e5e7eb;">
+                  <td colspan="2" style="padding:12px 14px; font-size:14px; font-weight:bold; color:#111827;">Total</td>
+                  <td style="padding:12px 14px; text-align:right; font-size:15px; font-weight:bold; color:#2563eb;">&#8377;{{ order.total_amount }}</td>
+                </tr>
+              </table>
+
+              <!-- SHIPPING + PAYMENT INFO -->
+              <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:28px;">
+                <tr>
+                  <!-- Shipping Address -->
+                  <td width="48%" valign="top" style="background:#f8fafc; border:1px solid #e5e7eb; border-radius:8px; padding:16px 18px;">
+                    <div style="font-size:10px; font-weight:bold; text-transform:uppercase; letter-spacing:0.15em; color:#6b7280; margin-bottom:8px;">Shipping To</div>
+                    <div style="font-size:13px; color:#374151; line-height:1.7;">
+                      <strong>{{ order.full_name }}</strong><br>
+                      {{ order.address_line_1 }}<br>
+                      {{ order.city }}, {{ order.state }} &mdash; {{ order.postal_code }}<br>
+                      {{ order.phone_number }}
+                    </div>
+                  </td>
+                  <td width="4%"></td>
+                  <!-- Payment -->
+                  <td width="48%" valign="top" style="background:#f8fafc; border:1px solid #e5e7eb; border-radius:8px; padding:16px 18px;">
+                    <div style="font-size:10px; font-weight:bold; text-transform:uppercase; letter-spacing:0.15em; color:#6b7280; margin-bottom:8px;">Payment</div>
+                    <div style="font-size:13px; color:#374151; line-height:1.7;">
+                      <strong>Method:</strong> {{ order.payment_method|upper|default:"Online" }}<br>
+                      <strong>Status:</strong>
+                      {% if order.status == 'paid' %}
+                        <span style="color:#16a34a; font-weight:bold;">Paid ✓</span>
+                      {% elif order.payment_method == 'cod' %}
+                        <span style="color:#d97706; font-weight:bold;">COD</span>
+                        {% if order.cod_remaining_amount %}
+                        <br><span style="font-size:12px; color:#6b7280;">Remaining: &#8377;{{ order.cod_remaining_amount }}</span>
+                        {% endif %}
+                      {% else %}
+                        <span style="color:#374151;">{{ order.status|title }}</span>
+                      {% endif %}
+                    </div>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- DELIVERY NOTE -->
+              <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:28px;">
+                <tr>
+                  <td style="background:#eff6ff; border-left:4px solid #2563eb; border-radius:0 8px 8px 0; padding:14px 16px;">
+                    <p style="margin:0; font-size:13px; color:#1e40af; font-weight:600;">
+                      &#x1F69A; Estimated delivery: <strong>3&ndash;8 business days</strong> depending on your location. You'll receive a tracking update once shipped.
+                    </p>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- CTA BUTTON -->
+              <div style="text-align:center; margin-bottom:28px;">
+                <a href="https://www.quikprof.com/accounts/profile/" style="display:inline-block; background:#2563eb; color:#ffffff; text-decoration:none; font-size:13px; font-weight:bold; letter-spacing:0.08em; text-transform:uppercase; padding:13px 32px; border-radius:6px;">Track My Order &rarr;</a>
+              </div>
+
+              <!-- SUPPORT -->
+              <p style="margin:0; font-size:12px; color:#9ca3af; text-align:center; line-height:1.8;">
+                Questions? Email us at <a href="mailto:support@quikprof.com" style="color:#2563eb; text-decoration:none;">support@quikprof.com</a><br>
+                or WhatsApp <a href="https://wa.me/918799714226" style="color:#2563eb; text-decoration:none;">+91-87997-14226</a>
+              </p>
+
+            </td>
+          </tr>
+
+          <!-- FOOTER -->
+          <tr>
+            <td style="background:#0f172a; padding:20px 40px; text-align:center;">
+              <p style="margin:0 0 6px; font-size:11px; color:rgba(255,255,255,0.4); letter-spacing:0.1em; text-transform:uppercase;">QuikProf &mdash; Premium Camera Accessories</p>
+              <p style="margin:0; font-size:11px; color:rgba(255,255,255,0.25);">
+                <a href="https://www.quikprof.com/policy/privacy/" style="color:rgba(255,255,255,0.4); text-decoration:none;">Privacy</a>
+                &nbsp;&middot;&nbsp;
+                <a href="https://www.quikprof.com/policy/return/" style="color:rgba(255,255,255,0.4); text-decoration:none;">Returns</a>
+                &nbsp;&middot;&nbsp;
+                <a href="https://www.quikprof.com/policy/shipping/" style="color:rgba(255,255,255,0.4); text-decoration:none;">Shipping</a>
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

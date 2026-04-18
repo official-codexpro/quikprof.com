@@ -1,0 +1,438 @@
+{% load custom_filters %}
+
+<!-- Reviews Section -->
+<div class="mt-16">
+    <div class="border-t-2 border-black pt-10">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            <h3 class="text-2xl md:text-3xl font-extrabold text-black uppercase tracking-widest">Customer Reviews</h3>
+
+            {% if user.is_authenticated and not user_review %}
+                <a href="{% url 'add_review' product.slug %}" class="bg-blue-700 text-white px-6 py-3 font-bold text-sm uppercase tracking-wider border-2 border-black hover:bg-white hover:text-black transition-colors text-center">
+                    Write a Review
+                </a>
+            {% endif %}
+        </div>
+
+        <div class="bg-white border border-gray-200 p-6 md:p-8 mb-10">
+            <div class="flex flex-col md:flex-row items-center md:space-x-12 space-y-6 md:space-y-0">
+                <div class="text-center md:w-1/3">
+                    <div class="text-5xl font-extrabold text-black mb-2">{{ product.get_average_rating }}</div>
+                    <div class="flex items-center justify-center gap-1 mb-2">
+                        {% for i in "12345" %}
+                            {% if forloop.counter <= product.get_average_rating %}
+                                <svg class="w-6 h-6 text-yellow-400 fill-current" viewBox="0 0 20 20">
+                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                </svg>
+                            {% else %}
+                                <svg class="w-6 h-6 text-gray-200 fill-current" viewBox="0 0 20 20">
+                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                </svg>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    <div class="text-xs font-bold text-gray-500 uppercase tracking-widest">Based on {{ product.get_review_count }} review{{ product.get_review_count|pluralize }}</div>
+                </div>
+
+                {% if product.get_review_count > 0 %}
+                <div class="flex-1 w-full border-t border-gray-200 md:border-t-0 md:border-l md:pl-12 pt-6 md:pt-0">
+                    {% for rating, count in product.get_rating_distribution.items %}
+                    <div class="flex items-center space-x-3 mb-3">
+                        <span class="text-sm font-bold text-black w-8">{{ rating }} ★</span>
+                        <div class="flex-1 bg-gray-100 h-2.5 border border-gray-200 relative">
+                            <div class="bg-blue-700 h-full absolute top-0 left-0" style="width: {{ count|multiply:100|divide:product.get_review_count }}%"></div>
+                        </div>
+                        <span class="text-xs font-bold text-gray-500 w-8 text-right">{{ count }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if user_review %}
+        <div class="bg-gray-50 border-2 border-black p-6 md:p-8 mb-10 relative">
+            <div class="absolute top-0 right-0 bg-blue-700 text-white px-3 py-1 text-[10px] font-bold uppercase tracking-widest">Your Review</div>
+            
+            <div class="flex items-center justify-between mb-4 mt-2">
+                <div class="flex items-center gap-1">
+                    {% for i in "12345" %}
+                        {% if forloop.counter <= user_review.rating %}
+                            <svg class="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20">
+                                <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                            </svg>
+                        {% else %}
+                            <svg class="w-5 h-5 text-gray-300 fill-current" viewBox="0 0 20 20">
+                                <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                            </svg>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    {% if user_review.is_verified_purchase %}
+                        <span class="bg-white border border-black text-black text-[9px] px-2 py-1 ml-3 font-extrabold uppercase tracking-widest">Verified Purchase</span>
+                    {% endif %}
+                </div>
+                <a href="{% url 'edit_review' product.slug user_review.id %}" class="text-xs font-bold text-black border-b-2 border-black hover:text-gray-500 hover:border-gray-500 uppercase tracking-wider transition-colors">
+                    Edit
+                </a>
+            </div>
+            
+            {% if user_review.title %}
+                <h5 class="text-lg font-extrabold text-black mb-2 uppercase tracking-wide">{{ user_review.title|escape }}</h5>
+            {% endif %}
+            <p class="text-gray-700 text-sm md:text-base leading-relaxed mb-4">{{ user_review.review|escape|linebreaksbr }}</p>
+            <p class="text-[11px] font-bold text-gray-500 uppercase tracking-widest">{{ user_review.created_at|date:"F d, Y" }}</p>
+        </div>
+        {% endif %}
+
+        {% if reviews %}
+        <div class="relative group/slider">
+            <button id="scrollLeft" class="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white border-2 border-black p-3 hover:bg-blue-700 hover:text-white transition-colors -ml-4 hidden md:flex items-center justify-center cursor-pointer shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </button>
+
+            <button id="scrollRight" class="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white border-2 border-black p-3 hover:bg-blue-700 hover:text-white transition-colors -mr-4 hidden md:flex items-center justify-center cursor-pointer shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                </svg>
+            </button>
+
+            <div id="reviewsSlider" class="flex overflow-x-auto gap-6 pb-6 pt-2 px-1 scroll-smooth hide-scrollbar" style="scroll-snap-type: x mandatory;">
+                {% for review in reviews %}
+                    <div class="flex-shrink-0 w-full sm:w-80 md:w-[400px] bg-white border border-gray-200 hover:border-black p-6 md:p-8 transition-colors duration-300" style="scroll-snap-align: start;">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-blue-700 border-2 border-black w-12 h-12 flex items-center justify-center flex-shrink-0">
+                                <span class="text-white font-extrabold text-lg uppercase">{{ review.user.first_name.0|default:review.user.username.0|upper }}</span>
+                            </div>
+
+                            <div class="flex-1 min-w-0">
+                                <div class="mb-4 border-b border-gray-100 pb-4">
+                                    <div class="font-extrabold text-black text-sm uppercase tracking-wide truncate">
+                                        {{ review.user.first_name|default:review.user.username }}
+                                    </div>
+                                    <div class="flex items-center gap-1 mt-2">
+                                        {% for i in "12345" %}
+                                            {% if forloop.counter <= review.rating %}
+                                                <svg class="w-4 h-4 text-yellow-400 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                            {% else %}
+                                                <svg class="w-4 h-4 text-gray-200 fill-current" viewBox="0 0 20 20">
+                                                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                                </svg>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                    {% if review.is_verified_purchase %}
+                                        <div class="mt-2">
+                                            <span class="bg-gray-100 text-gray-800 text-[9px] px-2 py-1 font-bold uppercase tracking-widest border border-gray-200">Verified</span>
+                                        </div>
+                                    {% endif %}
+                                </div>
+
+                                {% if review.title %}
+                                    <h5 class="font-bold text-black mb-2 uppercase tracking-wide text-sm line-clamp-1">{{ review.title|escape }}</h5>
+                                {% endif %}
+                                <p class="text-gray-600 text-sm leading-relaxed line-clamp-4">{{ review.review|escape }}</p>
+
+                                {% if review.media.all %}
+                                <div class="mt-4 flex flex-wrap gap-3">
+                                    {% for media in review.media.all %}
+                                    {% if media.is_approved %}
+                                    <div class="relative">
+                                        {% if media.media_type == 'video' %}
+                                        <div class="w-16 h-16 bg-gray-100 border border-gray-200 overflow-hidden relative cursor-pointer review-media-item hover:border-black transition-colors" data-type="video" data-src="{{ media.file.url }}">
+                                            <video src="{{ media.file.url }}" class="w-full h-full object-cover"></video>
+                                            <div class="absolute inset-0 flex items-center justify-center bg-blue-700/40">
+                                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                                                    <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        {% else %}
+                                        <img src="{{ media.file.url }}" class="w-16 h-16 object-cover border border-gray-200 cursor-pointer review-media-item hover:border-black transition-colors" data-type="image" data-src="{{ media.file.url }}" alt="Review photo">
+                                        {% endif %}
+                                    </div>
+                                    {% endif %}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+
+                                <div class="flex items-center justify-between mt-6 pt-4 border-t border-gray-100">
+                                    <div class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">{{ review.created_at|date:"F d, Y" }}</div>
+                                    
+                                    {% if user.is_authenticated and user != review.user %}
+                                    <form class="inline helpful-vote-form" data-review-id="{{ review.id }}">
+                                        {% csrf_token %}
+                                        <button type="submit" name="action" value="helpful" class="text-[10px] font-extrabold text-black uppercase tracking-widest flex items-center gap-1 hover:text-gray-500 transition-colors">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/></svg>
+                                            Helpful ({{ review.helpful_count }})
+                                        </button>
+                                    </form>
+                                    {% else %}
+                                        <div class="text-[10px] font-extrabold text-gray-400 uppercase tracking-widest flex items-center gap-1">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/></svg>
+                                            {{ review.helpful_count }} Helpful
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="flex justify-center mt-6 gap-2 md:hidden">
+                {% for review in reviews %}
+                    <div class="scroll-indicator w-6 h-1.5 bg-gray-200 transition-colors" data-index="{{ forloop.counter0 }}"></div>
+                {% endfor %}
+            </div>
+        </div>
+        {% else %}
+            <div class="text-center py-16 px-4 bg-white border border-gray-200">
+                <svg class="w-16 h-16 text-gray-200 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                </svg>
+                <h4 class="text-lg font-extrabold text-black uppercase tracking-widest mb-2">No Reviews Yet</h4>
+                <p class="text-gray-500 text-sm mb-6 uppercase tracking-wider">Be the first to review this product and share your experience.</p>
+                
+                {% if user.is_authenticated %}
+                    <a href="{% url 'add_review' product.slug %}" class="bg-blue-700 text-white px-8 py-3 font-bold text-sm uppercase tracking-widest border-2 border-black hover:bg-white hover:text-black transition-colors inline-block">
+                        Write the First Review
+                    </a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="bg-white text-black px-8 py-3 font-bold text-sm uppercase tracking-widest border-2 border-black hover:bg-blue-700 hover:text-white transition-colors inline-block">
+                        Login to Review
+                    </a>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Custom Styles for Slider -->
+<style>
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.line-clamp-4 {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+</style>
+
+<!-- AJAX Script for Helpful Votes and Slider Navigation -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // 1. Helpful votes functionality (Kept exactly as original)
+    const forms = document.querySelectorAll('.helpful-vote-form');
+
+    forms.forEach(form => {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const reviewId = this.dataset.reviewId;
+            const formData = new FormData(this);
+
+            fetch(`/reviews/${reviewId}/toggle-helpful/`, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    console.error(data.error);
+                } else {
+                    // Update the button text with new helpful count
+                    const button = this.querySelector('button');
+                    button.textContent = `👍 Yes (${data.helpful_count})`;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        });
+    });
+
+    // 2. Horizontal Slider Navigation (Upgraded with Infinite Loop & Auto-Slide)
+    const slider = document.getElementById('reviewsSlider');
+    const scrollLeftBtn = document.getElementById('scrollLeft');
+    const scrollRightBtn = document.getElementById('scrollRight');
+    const indicators = document.querySelectorAll('.scroll-indicator');
+
+    if (slider) {
+        let autoSlideInterval;
+        const autoSlideDelay = 3500; // 3.5 seconds for auto-slide
+
+        // Function to start auto-sliding
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(() => {
+                // If reached the end, loop back to start smoothly
+                if (slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 10) {
+                    slider.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                    slider.scrollBy({ left: 400, behavior: 'smooth' });
+                }
+            }, autoSlideDelay);
+        }
+
+        // Function to stop auto-sliding (on interaction)
+        function stopAutoSlide() {
+            clearInterval(autoSlideInterval);
+        }
+
+        // Start auto-slide by default
+        startAutoSlide();
+
+        // Pause auto-slide when mouse enters or interacts with the slider
+        slider.addEventListener('mouseenter', stopAutoSlide);
+        slider.addEventListener('mouseleave', startAutoSlide);
+        slider.addEventListener('touchstart', stopAutoSlide);
+        slider.addEventListener('touchend', startAutoSlide);
+
+        // Scroll button functionality (Upgraded for Infinite Loop)
+        if (scrollLeftBtn) {
+            scrollLeftBtn.addEventListener('click', function() {
+                stopAutoSlide(); // Pause on manual control
+                // If at the beginning, loop to the end
+                if (slider.scrollLeft <= 0) {
+                    slider.scrollTo({ left: slider.scrollWidth, behavior: 'smooth' });
+                } else {
+                    slider.scrollBy({ left: -400, behavior: 'smooth' });
+                }
+                startAutoSlide(); // Resume after clicking
+            });
+        }
+
+        if (scrollRightBtn) {
+            scrollRightBtn.addEventListener('click', function() {
+                stopAutoSlide(); // Pause on manual control
+                // If at the end, loop to the beginning
+                if (slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 10) {
+                    slider.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                    slider.scrollBy({ left: 400, behavior: 'smooth' });
+                }
+                startAutoSlide(); // Resume after clicking
+            });
+        }
+
+        // Update scroll indicators on mobile
+        slider.addEventListener('scroll', function() {
+            const scrollLeft = slider.scrollLeft;
+            // Get first card width dynamically or fallback to 320
+            const firstCard = slider.querySelector('div');
+            const cardWidth = firstCard ? firstCard.offsetWidth + 24 : 344; 
+            const activeIndex = Math.round(scrollLeft / cardWidth);
+
+            indicators.forEach((indicator, index) => {
+                if (index === activeIndex) {
+                    // Applied new theme colors based on previous designs
+                    indicator.classList.remove('bg-gray-200', 'bg-gray-300');
+                    indicator.classList.add('bg-blue-700'); 
+                } else {
+                    indicator.classList.remove('bg-blue-700');
+                    indicator.classList.add('bg-gray-200');
+                }
+            });
+
+            // Note: Removed the opacity=0.3 logic for buttons here so they are ALWAYS active for the infinite loop to work seamlessly.
+        });
+
+        // Touch swipe for mobile (Kept exactly as original)
+        let isDown = false;
+        let startX;
+        let scrollLeftStart;
+
+        slider.addEventListener('mousedown', (e) => {
+            isDown = true;
+            stopAutoSlide(); // Stop auto-slide while dragging
+            slider.style.cursor = 'grabbing';
+            startX = e.pageX - slider.offsetLeft;
+            scrollLeftStart = slider.scrollLeft;
+        });
+
+        slider.addEventListener('mouseleave', () => {
+            isDown = false;
+            slider.style.cursor = 'grab';
+        });
+
+        slider.addEventListener('mouseup', () => {
+            isDown = false;
+            slider.style.cursor = 'grab';
+            startAutoSlide(); // Resume auto-slide after dragging
+        });
+
+        slider.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - slider.offsetLeft;
+            const walk = (x - startX) * 2;
+            slider.scrollLeft = scrollLeftStart - walk;
+        });
+    }
+
+    // 3. Media Lightbox (Kept exactly as original)
+    const mediaItems = document.querySelectorAll('.review-media-item');
+    mediaItems.forEach(item => {
+        item.addEventListener('click', function() {
+            const type = this.dataset.type;
+            const src = this.dataset.src;
+
+            // Create modal
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-blue-700/80 p-4';
+            modal.id = 'media-modal';
+
+            let content = '';
+            if (type === 'video') {
+                content = `<video src="${src}" class="max-w-full max-h-[80vh] border-2 border-white" controls autoplay></video>`;
+            } else {
+                content = `<img src="${src}" class="max-w-full max-h-[80vh] border-2 border-white object-contain" alt="Review media">`;
+            }
+
+            modal.innerHTML = `
+                <div class="relative">
+                    ${content}
+                    <button class="absolute -top-4 -right-4 bg-white text-black border-2 border-black rounded-none w-8 h-8 flex items-center justify-center text-xl font-bold shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-gray-100" id="close-modal">
+                        &times;
+                    </button>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+            document.body.style.overflow = 'hidden';
+
+            // Close modal
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal || e.target.id === 'close-modal') {
+                    modal.remove();
+                    document.body.style.overflow = '';
+                }
+            });
+
+            document.getElementById('close-modal').addEventListener('click', function() {
+                modal.remove();
+                document.body.style.overflow = '';
+            });
+        });
+    });
+});
+</script>

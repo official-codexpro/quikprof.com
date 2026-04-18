@@ -1,0 +1,80 @@
+{% extends 'store/base.html' %}
+{% block title %}Shipping Policy - {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}QuikProf shipping policy - free shipping across India, delivery timelines, COD availability.{% endblock %}
+
+{% block content %}
+<div class="bg-gray-50 py-10 md:py-16 min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6">
+
+    <nav class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-gray-400 mb-8">
+      <a href="/" class="hover:text-blue-600 transition">Home</a>
+      <span class="text-gray-300">/</span>
+      <span class="text-gray-600">Shipping Policy</span>
+    </nav>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+      <div class="p-6 sm:p-10 md:p-14">
+
+        <div class="rounded-xl p-8 md:p-10 mb-10 relative overflow-hidden" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);">
+          <div class="absolute top-[-60px] right-[-60px] w-[200px] h-[200px] rounded-full" style="background: rgba(37,99,235,0.15);"></div>
+          <span class="inline-block bg-blue-900/50 border border-blue-700/50 text-blue-300 text-[10px] font-bold uppercase tracking-[0.2em] px-3 py-1 rounded-full mb-4 relative z-10">Delivery</span>
+          <h1 class="text-2xl md:text-3xl font-extrabold text-white uppercase tracking-widest mb-2 relative z-10">Shipping Policy</h1>
+          <p class="text-white/50 text-sm relative z-10">Last updated: March 2026 &middot; Free shipping across India</p>
+        </div>
+
+        <div class="bg-blue-50 border-l-4 border-blue-600 rounded-r-lg px-5 py-4 mb-8">
+          <p class="text-blue-800 text-sm font-semibold m-0">We offer <strong>free standard shipping</strong> on all orders across India. No minimum order value required.</p>
+        </div>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">1. Processing Time</h2>
+        <p class="text-sm text-gray-600 leading-relaxed mb-6">Orders are processed within <strong>1&ndash;2 business days</strong> of payment confirmation. Orders placed on Sundays or public holidays are processed the next business day.</p>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">2. Delivery Timeline</h2>
+        <ul class="list-disc pl-5 space-y-2 text-sm text-gray-600 leading-relaxed mb-3">
+          <li><strong>Metro cities</strong> (Delhi, Mumbai, Bengaluru, Chennai, Hyderabad, Kolkata): 3&ndash;5 business days</li>
+          <li><strong>Tier 2 &amp; Tier 3 cities:</strong> 5&ndash;8 business days</li>
+          <li><strong>Remote/rural areas:</strong> 7&ndash;12 business days</li>
+        </ul>
+        <p class="text-sm text-gray-500 leading-relaxed mb-6">These are estimated timelines. Actual delivery may vary due to courier delays, weather conditions, or public holidays.</p>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">3. Shipping Charges</h2>
+        <ul class="list-disc pl-5 space-y-2 text-sm text-gray-600 leading-relaxed mb-6">
+          <li><strong>Standard Shipping:</strong> FREE on all orders across India.</li>
+          <li><strong>COD (Cash on Delivery):</strong> A &#8377;100 advance is collected online at checkout to confirm COD orders. The remaining amount is paid at delivery.</li>
+        </ul>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">4. Cash on Delivery (COD)</h2>
+        <p class="text-sm text-gray-600 leading-relaxed mb-6">COD is available for most pin codes across India. Availability is checked automatically at checkout based on your delivery address. If COD is not available for your area, only prepaid options will be shown.</p>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">5. Order Tracking</h2>
+        <p class="text-sm text-gray-600 leading-relaxed mb-6">Once your order is shipped, you will receive a tracking number via email. You can track your order through the courier partner's website or your account's order history page.</p>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">6. Failed Delivery</h2>
+        <ul class="list-disc pl-5 space-y-2 text-sm text-gray-600 leading-relaxed mb-6">
+          <li>If delivery fails due to wrong address or unavailability, the courier will make up to 2 more attempts.</li>
+          <li>After 3 failed attempts, the package is returned to us. Re-shipping charges may apply.</li>
+          <li>Please ensure your shipping address and phone number are accurate at checkout.</li>
+        </ul>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">7. Damaged in Transit</h2>
+        <p class="text-sm text-gray-600 leading-relaxed mb-6">If your package arrives visibly damaged, please refuse the delivery and contact us immediately at <a href="mailto:support@quikprof.com" class="text-blue-600 underline">support@quikprof.com</a> with photos. We will arrange a replacement at no extra cost.</p>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">8. Contact</h2>
+        <p class="text-sm text-gray-600 leading-relaxed">For shipping queries, email us at <a href="mailto:support@quikprof.com" class="text-blue-600 underline">support@quikprof.com</a> or visit our <a href="{% url 'contact_us' %}" class="text-blue-600 underline">Contact page</a>.</p>
+
+      </div>
+
+      <div class="border-t border-gray-100 bg-gray-50 px-6 sm:px-10 md:px-14 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <span class="text-xs text-gray-400 font-medium">&copy; 2026 QuikProf. All rights reserved.</span>
+        <div class="flex items-center gap-4 text-xs font-semibold text-gray-400">
+          <a href="{% url 'privacy_policy' %}" class="hover:text-blue-600 transition">Privacy</a>
+          <a href="{% url 'terms_and_conditions' %}" class="hover:text-blue-600 transition">Terms</a>
+          <a href="{% url 'return_policy' %}" class="hover:text-blue-600 transition">Returns</a>
+          <a href="{% url 'shipping_policy' %}" class="text-blue-600">Shipping</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

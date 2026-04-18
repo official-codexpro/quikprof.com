@@ -1,0 +1,112 @@
+{% extends 'store/base.html' %}
+{% block title %}Return & Refund Policy - {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}QuikProf's return and refund policy for camera accessories. 7-day returns, easy process.{% endblock %}
+
+{% block content %}
+<div class="bg-gray-50 py-10 md:py-16 min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6">
+
+    <nav class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-gray-400 mb-8">
+      <a href="/" class="hover:text-blue-600 transition">Home</a>
+      <span class="text-gray-300">/</span>
+      <span class="text-gray-600">Return & Refund Policy</span>
+    </nav>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+      <div class="p-6 sm:p-10 md:p-14">
+
+        <!-- Hero -->
+        <div class="rounded-xl p-8 md:p-10 mb-10 relative overflow-hidden" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);">
+          <div class="absolute top-[-60px] right-[-60px] w-[200px] h-[200px] rounded-full" style="background: rgba(37,99,235,0.15);"></div>
+          <span class="inline-block bg-blue-900/50 border border-blue-700/50 text-blue-300 text-[10px] font-bold uppercase tracking-[0.2em] px-3 py-1 rounded-full mb-4 relative z-10">Customer Support</span>
+          <h1 class="text-2xl md:text-3xl font-extrabold text-white uppercase tracking-widest mb-2 relative z-10">Return &amp; Refund Policy</h1>
+          <p class="text-white/50 text-sm relative z-10">Last updated: March 2026 &middot; 7-day return window</p>
+        </div>
+
+        <div class="bg-blue-50 border-l-4 border-blue-600 rounded-r-lg px-5 py-4 mb-8">
+          <p class="text-blue-800 text-sm font-semibold m-0">We want you to be completely satisfied. If something is not right, we will make it right.</p>
+        </div>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">1. Return Window</h2>
+        <p class="text-sm text-gray-600 leading-relaxed mb-6">You may request a return within <strong>7 days</strong> of receiving your order. After 7 days, we cannot offer a return or exchange unless the item is defective.</p>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">2. Eligible for Return</h2>
+        <ul class="list-disc pl-5 space-y-2 text-sm text-gray-600 leading-relaxed mb-6">
+          <li>Item received is damaged or defective.</li>
+          <li>Wrong product was delivered.</li>
+          <li>Item does not match the description on our website.</li>
+          <li>Item is unused, in original packaging with all accessories and tags intact.</li>
+        </ul>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">3. Not Eligible for Return</h2>
+        <ul class="list-disc pl-5 space-y-2 text-sm text-gray-600 leading-relaxed mb-6">
+          <li>Product has been used, installed, or shows signs of wear.</li>
+          <li>Original packaging has been damaged or discarded.</li>
+          <li>Return request is made after 7 days of delivery.</li>
+          <li>Damage caused by misuse, incorrect installation, or accident.</li>
+          <li>Products purchased during clearance or final sale.</li>
+        </ul>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">4. How to Initiate a Return</h2>
+
+        <!-- 3-step process -->
+        <div class="grid grid-cols-3 gap-4 my-6">
+          <div class="text-center bg-gray-50 rounded-xl p-4">
+            <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-3">
+              <span class="text-white font-extrabold text-sm">1</span>
+            </div>
+            <h4 class="font-bold text-gray-900 text-xs uppercase tracking-wide mb-1">Email Us</h4>
+            <p class="text-xs text-gray-500">Send order number &amp; photos</p>
+          </div>
+          <div class="text-center bg-gray-50 rounded-xl p-4">
+            <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-3">
+              <span class="text-white font-extrabold text-sm">2</span>
+            </div>
+            <h4 class="font-bold text-gray-900 text-xs uppercase tracking-wide mb-1">Get Approval</h4>
+            <p class="text-xs text-gray-500">We respond in 24&ndash;48 hrs</p>
+          </div>
+          <div class="text-center bg-gray-50 rounded-xl p-4">
+            <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-3">
+              <span class="text-white font-extrabold text-sm">3</span>
+            </div>
+            <h4 class="font-bold text-gray-900 text-xs uppercase tracking-wide mb-1">Ship &amp; Refund</h4>
+            <p class="text-xs text-gray-500">Refund in 5&ndash;7 business days</p>
+          </div>
+        </div>
+
+        <ul class="list-disc pl-5 space-y-2 text-sm text-gray-600 leading-relaxed mb-6">
+          <li>Email us at <a href="mailto:support@quikprof.com" class="text-blue-600 underline">support@quikprof.com</a> with your order number and reason for return.</li>
+          <li>Include clear photos of the product and packaging.</li>
+          <li>Do not ship the product without our confirmation &mdash; unauthorized returns will not be accepted.</li>
+        </ul>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">5. Refund Process</h2>
+        <ul class="list-disc pl-5 space-y-2 text-sm text-gray-600 leading-relaxed mb-6">
+          <li>Once we receive and inspect the returned item, we will process your refund within <strong>5&ndash;7 business days</strong>.</li>
+          <li>Refunds are issued to the original payment method (UPI, card, bank account).</li>
+          <li>COD orders are refunded via bank transfer &mdash; please provide your bank details when requesting a return.</li>
+          <li>Shipping charges are non-refundable unless the return is due to our error.</li>
+        </ul>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">6. Exchange</h2>
+        <p class="text-sm text-gray-600 leading-relaxed mb-6">We offer exchanges for defective or wrong products. If the replacement item is unavailable, a full refund will be issued instead.</p>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">7. Contact</h2>
+        <p class="text-sm text-gray-600 leading-relaxed">Email <a href="mailto:support@quikprof.com" class="text-blue-600 underline">support@quikprof.com</a> or call <a href="tel:+918799714226" class="text-blue-600 underline">+91-87997-14226</a> (Mon&ndash;Sat, 10 AM&ndash;7 PM IST). We typically respond within 24 hours.</p>
+
+      </div>
+
+      <div class="border-t border-gray-100 bg-gray-50 px-6 sm:px-10 md:px-14 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <span class="text-xs text-gray-400 font-medium">&copy; 2026 QuikProf. All rights reserved.</span>
+        <div class="flex items-center gap-4 text-xs font-semibold text-gray-400">
+          <a href="{% url 'privacy_policy' %}" class="hover:text-blue-600 transition">Privacy</a>
+          <a href="{% url 'terms_and_conditions' %}" class="hover:text-blue-600 transition">Terms</a>
+          <a href="{% url 'return_policy' %}" class="text-blue-600">Returns</a>
+          <a href="{% url 'shipping_policy' %}" class="hover:text-blue-600 transition">Shipping</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,188 @@
+{% load static %}
+<!-- Premium Footer -->
+<footer class="relative isolate w-full border-t border-[#1f2937] text-[#e5e7eb]" style="background:#05070a;">
+    
+    <div class="absolute inset-0 -z-10 flex items-center justify-center pointer-events-none select-none px-10">
+        <h2 class="font-['Teko'] 
+                   text-[clamp(45px,16vw,300px)]
+                   text-center
+                   text-[#7c8aa0]/10
+                   tracking-[6px] md:tracking-[12px]
+                   leading-none
+                   max-w-fit mx-auto
+                   uppercase">
+            QUIKPROF
+        </h2>
+    </div>
+
+    <div class="relative z-20">
+        <div class="w-full border-b border-[#1f2937] backdrop-blur-[2px]">
+            <div class="max-w-[1500px] mx-auto grid grid-cols-2 md:grid-cols-4 relative z-20">
+                <div class="flex flex-col items-center justify-center py-8 md:py-10 px-4 text-center group border-r border-b border-[#1f2937] md:border-b-0">
+                    <svg class="w-5 h-5 md:w-6 md:h-6 mb-3 text-[#94a3b8] group-hover:text-[#3b82f6] transition-all duration-300" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                    <span class="text-[9px] md:text-[10px] tracking-[0.2em] uppercase text-[#e5e7eb]">Premium Quality</span>
+                </div>
+
+                <div class="flex flex-col items-center justify-center py-8 md:py-10 px-4 text-center border-b border-[#1f2937] md:border-b-0 md:border-r group">
+                    <svg class="w-5 h-5 md:w-6 md:h-6 mb-3 text-[#94a3b8] group-hover:text-[#3b82f6] transition-all duration-300" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/>
+                    </svg>
+                    <span class="text-[9px] md:text-[10px] tracking-[0.2em] uppercase text-[#e5e7eb]">Global Shipping</span>
+                </div>
+
+                <div class="flex flex-col items-center justify-center py-8 md:py-10 px-4 text-center border-r border-[#1f2937] group">
+                    <svg class="w-5 h-5 md:w-6 md:h-6 mb-3 text-[#94a3b8] group-hover:text-[#3b82f6] transition-all duration-300" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+                        <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                    <span class="text-[9px] md:text-[10px] tracking-[0.2em] uppercase text-[#e5e7eb]">Secure Checkout</span>
+                </div>
+
+                <div class="flex flex-col items-center justify-center py-8 md:py-10 px-4 text-center group">
+                    <svg class="w-5 h-5 md:w-6 md:h-6 mb-3 text-[#94a3b8] group-hover:text-[#3b82f6] transition-all duration-300" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14z"/>
+                    </svg>
+                    <span class="text-[9px] md:text-[10px] tracking-[0.2em] uppercase text-[#e5e7eb]">Creator Support</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-[1500px] mx-auto border-x border-[#1f2937]/20 relative z-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                
+                <div class="lg:col-span-4 p-8 md:p-12 border-b lg:border-b-0 lg:border-r border-[#1f2937]">
+                    <div class="mb-8">
+                        <img src="{% static 'qplogo.png' %}" class="h-10 md:h-12 brightness-110" alt="Logo">
+                    </div>
+                    <p class="text-[#94a3b8] text-sm leading-relaxed mb-10 max-w-sm font-light">
+                        Premium action camera and DSLR accessories engineered for creators. 
+                        Professional mounts and gear designed for ultimate durability.
+                    </p>
+                    <form id="newsletter-form" class="w-full max-w-sm group">
+                        {% csrf_token %}
+                        <div id="newsletter-msg" class="hidden mb-3 px-3 py-2 rounded-sm text-[11px] font-bold tracking-widest uppercase"></div>
+                        <div class="flex border border-[#1f2937] focus-within:border-[#3b82f6] transition-all rounded-sm overflow-hidden">
+                            <input type="email" id="newsletter-email" name="email" placeholder="Ex-support@quikprof.com" required
+                                   class="flex-1 bg-transparent px-4 py-3 text-[10px] tracking-widest outline-none text-white placeholder-[#475569]">
+                            <button type="submit" id="newsletter-btn" class="px-6 bg-[#3b82f6] text-white text-[10px] font-black uppercase tracking-widest hover:bg-[#2563eb] transition-all">
+                                JOIN
+                            </button>
+                        </div>
+                    </form>
+                    <script>
+                    document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        const email = document.getElementById('newsletter-email').value.trim();
+                        const msg = document.getElementById('newsletter-msg');
+                        const btn = document.getElementById('newsletter-btn');
+                        const csrf = this.querySelector('[name=csrfmiddlewaretoken]').value;
+
+                        btn.textContent = '...';
+                        btn.disabled = true;
+
+                        fetch("{% url 'newsletter_subscribe' %}", {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                                'X-Requested-With': 'XMLHttpRequest',
+                                'X-CSRFToken': csrf,
+                            },
+                            body: 'email=' + encodeURIComponent(email),
+                        })
+                        .then(r => r.json())
+                        .then(data => {
+                            msg.textContent = data.message;
+                            msg.className = data.success
+                                ? 'mb-3 px-3 py-2 rounded-sm text-[11px] font-bold tracking-widest uppercase bg-green-900 text-green-300'
+                                : 'mb-3 px-3 py-2 rounded-sm text-[11px] font-bold tracking-widest uppercase bg-red-900 text-red-300';
+                            if (data.success) {
+                                document.getElementById('newsletter-email').value = '';
+                                btn.textContent = '✓';
+                            } else {
+                                btn.textContent = 'JOIN';
+                                btn.disabled = false;
+                            }
+                        })
+                        .catch(() => {
+                            msg.textContent = 'Something went wrong. Please try again.';
+                            msg.className = 'mb-3 px-3 py-2 rounded-sm text-[11px] font-bold tracking-widest uppercase bg-red-900 text-red-300';
+                            btn.textContent = 'JOIN';
+                            btn.disabled = false;
+                        });
+                    });
+                    </script>
+                </div>
+
+                <div class="lg:col-span-8 p-8 md:p-12 lg:p-16">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-8">
+                        
+                        <div class="space-y-6">
+                            <h4 class="text-[10px] tracking-[0.3em] uppercase text-white font-bold opacity-60">Explore</h4>
+                            <ul class="space-y-3 text-[#94a3b8] text-[13px]">
+                                <li><a href="{% url 'product_list' %}" class="hover:text-[#3b82f6] transition">Products</a></li>
+                                <li><a href="/shop/?category=action-camera" class="hover:text-[#3b82f6] transition">Action Cam</a></li>
+                                <li><a href="/shop/?category=camera-accessories" class="hover:text-[#3b82f6] transition">DSLR Gear</a></li>
+                                <li><a href="{% url 'community:forum_home' %}" class="hover:text-[#3b82f6] transition">Community</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="space-y-6">
+                            <h4 class="text-[10px] tracking-[0.3em] uppercase text-white font-bold opacity-60">Support</h4>
+                            <ul class="space-y-3 text-[#94a3b8] text-[13px]">
+                                <li><a href="{% url 'contact_us' %}" class="hover:text-[#3b82f6] transition">Contact</a></li>
+                                <li><a href="{% url 'shipping_policy' %}" class="hover:text-[#3b82f6] transition">Shipping</a></li>
+                                <li><a href="{% url 'return_policy' %}" class="hover:text-[#3b82f6] transition">Returns</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="space-y-6">
+                            <h4 class="text-[10px] tracking-[0.3em] uppercase text-white font-bold opacity-60">Legal</h4>
+                            <ul class="space-y-3 text-[#94a3b8] text-[13px]">
+                                <li><a href="{% url 'privacy_policy' %}" class="hover:text-[#3b82f6] transition">Privacy</a></li>
+                                <li><a href="{% url 'terms_and_conditions' %}" class="hover:text-[#3b82f6] transition">Terms</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="space-y-6">
+                            <h4 class="text-[10px] tracking-[0.3em] uppercase text-white font-bold opacity-60">Follow</h4>
+                            <div class="flex flex-col gap-4">
+                                <a href="https://www.instagram.com/quikprof/" target="_blank" class="flex items-center gap-3 group">
+                                    <div class="w-8 h-8 rounded-full border border-[#1f2937] flex items-center justify-center text-[#94a3b8] group-hover:text-pink-500 group-hover:border-pink-500/50 transition-all">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                                    </div>
+                                    <span class="text-[11px] text-[#94a3b8] group-hover:text-white transition-colors tracking-widest uppercase font-medium">Instagram</span>
+                                </a>
+                                <a href="https://www.youtube.com/@QuikProf_India" target="_blank" class="flex items-center gap-3 group">
+                                    <div class="w-8 h-8 rounded-full border border-[#1f2937] flex items-center justify-center text-[#94a3b8] group-hover:text-red-600 group-hover:border-red-600/50 transition-all">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                                    </div>
+                                    <span class="text-[11px] text-[#94a3b8] group-hover:text-white transition-colors tracking-widest uppercase font-medium">YouTube</span>
+                                </a>
+                                <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="flex items-center gap-3 group">
+                                    <div class="w-8 h-8 rounded-full border border-[#1f2937] flex items-center justify-center text-[#94a3b8] group-hover:text-green-500 group-hover:border-green-500/50 transition-all">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.417-.003 6.557-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.305 1.652zm6.599-3.835c1.405.836 3.132 1.282 4.89 1.285 5.393 0 9.779-4.385 9.782-9.78.001-2.613-1.015-5.07-2.863-6.918-1.848-1.847-4.304-2.861-6.918-2.862-5.395 0-9.786 4.386-9.79 9.781 0 1.758.46 3.473 1.334 4.978l-1.04 3.8 3.897-1.022-.21-.124zm11.336-7.343c-.303-.151-1.793-.884-2.071-.985-.278-.101-.481-.151-.682.151-.202.303-.783.985-.96 1.187-.177.202-.354.227-.657.076-.303-.151-1.28-.472-2.438-1.505-.901-.804-1.508-1.797-1.685-2.099-.177-.302-.019-.465.132-.615.136-.135.303-.354.455-.531.152-.177.202-.303.303-.505.101-.202.051-.379-.025-.531-.076-.151-.682-1.643-.934-2.25-.245-.591-.495-.51-.682-.52-.177-.009-.379-.011-.581-.011-.202 0-.531.076-.809.379-.278.303-1.062 1.036-1.062 2.527 0 1.491 1.087 2.932 1.238 3.133.151.202 2.139 3.267 5.182 4.581.724.312 1.29.499 1.731.639.727.231 1.388.198 1.911.12.583-.087 1.793-.733 2.046-1.44.253-.707.253-1.314.177-1.44-.076-.126-.278-.202-.581-.353z"/></svg>
+                                    </div>
+                                    <span class="text-[11px] text-[#94a3b8] group-hover:text-white transition-colors tracking-widest uppercase font-medium">WhatsApp</span>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full border-t border-[#1f2937] bg-black/40 py-8 px-6 md:px-12">
+            <div class="max-w-[1500px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-[10px] tracking-[0.2em] text-[#475569] uppercase font-bold text-center">
+                    © {{ now|date:"Y" }} <span class="text-white">{{ SITE_NAME }}</span>. Engineered Excellence.
+                </div>
+                <div class="flex items-center gap-6 text-[10px] font-mono text-[#475569]">
+                    <span class="bg-white/[0.03] px-3 py-1 rounded">GST: 07CSZPK2013G1ZM</span>
+                </div>
+            </div>
+        </div>
+    </div>
+   <script> const f = () => { if(window.innerWidth > 767) return; const s = document.querySelectorAll('.lg\\:col-span-8 > div > div'); s[3].style.order = 3; s[2].style.order = 4; s[3].querySelector('div').className = "flex flex-col gap-4"; }; window.onload = window.onresize = f; </script>
+</footer>

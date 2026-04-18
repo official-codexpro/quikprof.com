@@ -1,0 +1,52 @@
+{% extends 'store/base.html' %}
+{% load home_filters %}
+
+{% block title %}Camera & Action Camera Accessories - {{ SITE_NAME }}{% endblock %}
+
+{% block structured_data %}
+<!-- Homepage ItemList Schema for featured products -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "{{ SITE_NAME }} - Camera & Action Camera Accessories",
+  "description": "Shop action camera accessories, mounts, straps, waterproof cases, DSLR eyepieces, tripods and more at QuikProf. Free shipping across India, COD available.",
+  "url": "https://www.quikprof.com",
+  "isPartOf": {
+    "@id": "https://www.quikprof.com/#website"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Camera & Action Camera Accessories"
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "name": "Featured Products",
+    "numberOfItems": "{{ featured_products.count|default:10 }}",
+    "itemListElement": [
+      {% for product in featured_products|slice:":10" %}
+      {
+        "@type": "ListItem",
+        "position": {{ forloop.counter }},
+        "url": "https://www.quikprof.com{{ product.get_absolute_url }}",
+        "name": "{{ product.name|escapejs }}"
+      }{% if not forloop.last %},{% endif %}
+      {% endfor %}
+    ]
+  }
+}
+</script>
+{% endblock %}
+
+{% block banner %}
+{% include 'store/includes/home/slider.html' %}
+{% endblock %}
+
+{% block content %}
+{% comment %} shortcode include section here  {% endcomment %}
+{% include 'store/includes/home/categories.html' %}
+{% include 'store/shortcodes/action_camera_accessories.html' with category_slug="action-camera" count=10 %}
+{% include 'store/shortcodes/camera_accessories.html' with category_slug="camera-accessories" count=10 %}
+{% include 'store/includes/home/script.html' %}
+
+{% endblock %}

@@ -1,0 +1,282 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuikProf | Premium Gear</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Premium Theme Variables */
+    :root {
+      --accent-blue: #0066FF;
+      --bg-white: #FFFFFF;
+      --text-black: #121212;
+      --border-gray: #f0f0f0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-white);
+      color: var(--text-black);
+      margin: 0;
+    }
+
+    /* Glassmorphism Navbar */
+.nav-premium {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border-gray);
+}
+
+    /* Desktop Hover Effects */
+    .nav-link {
+      position: relative;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: color 0.3s ease;
+    }
+    .nav-link:hover { color: var(--accent-blue); }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: var(--accent-blue);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    /* Blue Icon Consistency */
+    .icon-blue { color: var(--accent-blue); stroke-width: 2.5px; }
+
+    /* Animated Hamburger */
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text-black);
+      margin: 5px 0;
+      transition: 0.4s;
+    }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile Menu Dropdown Logic */
+    #mobileCategoryDropdown {
+      transition: max-height 0.5s ease-in-out;
+    }
+  </style>
+</head>
+
+<body>
+<nav class="nav-premium sticky top-0 z-[100] w-full bg-white/30">
+  
+  <div class="max-w-[120rem] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 h-[75px] flex items-center justify-between">
+    
+    <a href="{% url 'home' %}" class="flex items-center">
+      <img src="{% static 'qplogo.png' %}"
+           alt="QuikProf Logo"
+           style="height: 48px; width: auto;" />
+    </a>
+
+    <div class="hidden lg:flex items-center gap-10">
+      <a href="{% url 'home' %}" class="nav-link text-xs uppercase">Home</a>
+      
+      <div class="relative group">
+        <button class="nav-link text-xs uppercase flex items-center gap-1">
+          Categories <i data-feather="chevron-down" class="w-3 h-3 icon-blue"></i>
+        </button>
+
+        <div class="absolute left-0 top-full pt-4 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-300">
+          <div class="w-64 bg-white border border-gray-100 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.1)] p-2">
+            {% for cat in categories %}
+            <a href="{% url 'product_list' %}?category={{ cat.slug }}" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-blue-50 transition group/item">
+              <span class="p-2 bg-gray-50 rounded-lg group-hover/item:bg-white transition">
+<svg class="w-4 h-4 icon-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+        </svg>              </span>
+              <span class="text-sm font-medium text-gray-700">{{ cat.name }}</span>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <a href="{% url 'product_list' %}" class="nav-link text-xs uppercase">Collections</a>
+    </div>
+
+    <div class="hidden lg:flex items-center gap-6">
+      <a href="/cart/" class="relative group p-2">
+        <i data-feather="shopping-bag" class="w-5 h-5 icon-blue group-hover:scale-110 transition"></i>
+        {% if cart_item_count %}
+        <span class="absolute top-0 right-0 bg-black text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+          {{ cart_item_count }}
+        </span>
+        {% endif %}
+      </a>
+
+      <div class="h-6 w-[1px] bg-gray-200 mx-2"></div>
+
+      {% if user.is_authenticated %}
+      <div class="relative group">
+        <button class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white text-xs font-bold shadow-lg shadow-blue-200">
+            {{ user.username|first|upper }}
+          </div>
+          <span class="text-sm font-bold">{{ user.username }}</span>
+        </button>
+        <div class="absolute right-0 top-full pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+          <div class="w-48 bg-white border border-gray-100 rounded-xl shadow-xl overflow-hidden">
+            <a href="{% url 'profile' %}" class="flex items-center gap-3 px-4 py-3 text-sm hover:bg-gray-50"><i data-feather="user" class="w-4 h-4"></i> Profile</a>
+            <a href="{% url 'logout' %}" class="flex items-center gap-3 px-4 py-3 text-sm text-red-500 hover:bg-red-50 border-t border-gray-50"><i data-feather="log-out" class="w-4 h-4"></i> Logout</a>
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <a href="{% url 'login' %}" class="text-xs font-bold uppercase hover:text-blue-600 transition">Login</a>
+      <a href="{% url 'register' %}" class="bg-[#0066FF] text-white px-6 py-2.5 rounded-full text-xs font-bold shadow-lg shadow-blue-200 hover:bg-blue-700 transition">Join Now</a>
+      {% endif %}
+    </div>
+
+    <button id="mobileMenuBtn" class="lg:hidden hamburger p-2">
+      <span></span><span></span><span></span>
+    </button>
+
+  </div>
+
+  <div id="mobileMenu" class="lg:hidden w-full bg-white border-t border-gray-100 overflow-hidden" style="max-height:0px; transition:max-height 0.45s ease;">
+    <div class="px-6 py-8 space-y-6">
+
+      <div class="w-full">
+        <button id="mobileCategoryBtn" class="w-full flex items-center justify-between py-2">
+          <div class="flex items-center gap-4">
+            <span class="w-10 h-10 rounded-2xl bg-blue-50 flex items-center justify-center">
+              <i data-feather="grid" class="w-5 h-5 icon-blue"></i>
+            </span>
+            <span class="text-lg font-bold">Categories</span>
+          </div>
+          <i id="mobileCategoryIcon" data-feather="chevron-down" class="w-5 h-5 icon-blue transition-transform duration-300"></i>
+        </button>
+
+        <div id="mobileCategoryDropdown" class="overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
+          <div class="mt-4 grid grid-cols-1 gap-2 pl-14">
+            {% for cat in categories %}
+            <a href="{% url 'product_list' %}?category={{ cat.slug }}" class="py-3 text-gray-500 font-medium hover:text-blue-600 transition">
+              {{ cat.name }}
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <a href="{% url 'product_list' %}" class="flex items-center gap-4 py-2">
+          <span class="w-10 h-10 rounded-2xl bg-gray-50 flex items-center justify-center">
+            <i data-feather="package" class="w-5 h-5 text-gray-400"></i>
+          </span>
+          <span class="text-lg font-bold">All Products</span>
+        </a>
+        
+        {% for page in NAVBAR_PAGES %}
+        <a href="{% url 'custom_page' page.slug %}" class="flex items-center gap-4 py-2">
+          <span class="w-10 h-10 rounded-2xl bg-gray-50 flex items-center justify-center">
+            <i data-feather="file-text" class="w-5 h-5 text-gray-400"></i>
+          </span>
+          <span class="text-lg font-bold">{{ page.title }}</span>
+        </a>
+        {% endfor %}
+      </div>
+
+      <div class="pt-6 border-t border-gray-100 space-y-4">
+        <a href="/cart/" class="flex items-center justify-between p-4 rounded-2xl bg-gray-50 hover:bg-blue-50 transition group">
+          <div class="flex items-center gap-3">
+            <i data-feather="shopping-bag" class="w-5 h-5 icon-blue"></i>
+            <span class="font-bold">My Shopping Bag</span>
+          </div>
+          <span class="bg-blue-600 text-white text-xs px-2 py-1 rounded-lg font-bold">{{ cart_item_count|default:"0" }}</span>
+        </a>
+
+        {% if user.is_authenticated %}
+        <div class="p-4 rounded-2xl border border-blue-100 bg-blue-50/30 flex items-center gap-4">
+          <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xl shadow-md">
+            {{ user.username|first|upper }}
+          </div>
+          <div class="flex-1">
+            <p class="font-bold text-black">{{ user.username }}</p>
+            <p class="text-xs text-gray-500">{{ user.email }}</p>
+          </div>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-3">
+            <a href="{% url 'profile' %}" class="flex items-center justify-center gap-2 py-4 rounded-2xl bg-white border border-gray-200 font-bold text-sm">
+                <i data-feather="user" class="w-4 h-4"></i> Profile
+            </a>
+            <a href="{% url 'logout' %}" class="flex items-center justify-center gap-2 py-4 rounded-2xl bg-red-50 text-red-500 font-bold text-sm">
+                <i data-feather="log-out" class="w-4 h-4"></i> Logout
+            </a>
+        </div>
+
+        {% else %}
+        <div class="flex flex-col gap-3">
+            <a href="{% url 'register' %}" class="w-full py-4 rounded-2xl bg-blue-600 text-white font-bold text-center shadow-lg shadow-blue-100">Create Account</a>
+            <a href="{% url 'login' %}" class="w-full py-4 rounded-2xl border border-gray-200 font-bold text-center">Sign In</a>
+        </div>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+
+</nav>
+
+<script>
+  feather.replace();
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const btn = document.getElementById("mobileMenuBtn");
+    const menu = document.getElementById("mobileMenu");
+    
+    // Toggle Mobile Menu
+    btn.addEventListener("click", function () {
+      const isOpen = menu.style.maxHeight && menu.style.maxHeight !== "0px";
+      menu.style.maxHeight = isOpen ? "0px" : menu.scrollHeight + "px";
+      btn.classList.toggle("active");
+      
+      // Prevent background scroll when menu is open
+      document.body.style.overflow = isOpen ? "" : "hidden";
+    });
+
+    // Mobile Category Accordion
+    const catBtn = document.getElementById("mobileCategoryBtn");
+    const catDropdown = document.getElementById("mobileCategoryDropdown");
+    const catIcon = document.getElementById("mobileCategoryIcon");
+    
+    catBtn.addEventListener("click", function () {
+      const isDropdownOpen = catDropdown.style.maxHeight && catDropdown.style.maxHeight !== "0px";
+      
+      // Adjust menu height to accommodate dropdown
+      if (!isDropdownOpen) {
+        catDropdown.style.maxHeight = catDropdown.scrollHeight + "px";
+        menu.style.maxHeight = (menu.scrollHeight + catDropdown.scrollHeight) + "px";
+        catIcon.style.transform = "rotate(180deg)";
+      } else {
+        catDropdown.style.maxHeight = "0px";
+        catIcon.style.transform = "rotate(0deg)";
+      }
+    });
+  });
+</script>
+</body>
+</html>

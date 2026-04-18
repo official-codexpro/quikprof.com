@@ -1,0 +1,668 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}{{ SITE_NAME }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Shop action camera accessories, mounts, straps, waterproof cases, DSLR eyepieces, tripods and more at {{ SITE_NAME }}. Free shipping across India, COD available.{% endblock %}">
+  <meta name="keywords" content="{% block meta_keywords %}action camera accessories, GoPro accessories, camera mounts, waterproof case, DSLR eyepiece, tripod, monopod, {{ SITE_NAME }}{% endblock %}">
+  <link rel="canonical" href="https://www.quikprof.com{{ request.get_full_path }}">
+
+  <!-- Search Engine Verification Tags (Configure in Admin > Site Settings) -->
+  {% if SITE_SETTINGS and SITE_SETTINGS.google_verification_code %}
+  <meta name="google-site-verification" content="{{ SITE_SETTINGS.google_verification_code }}">
+  {% endif %}
+  {% if SITE_SETTINGS and SITE_SETTINGS.bing_verification_code %}
+  <meta name="msvalidate.01" content="{{ SITE_SETTINGS.bing_verification_code }}">
+  {% endif %}
+
+  <!-- Advanced SEO Meta Tags -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="author" content="{{ SITE_NAME }}">
+  <meta name="geo.region" content="IN">
+  <meta name="geo.placename" content="India">
+  <meta name="language" content="English">
+  <meta name="revisit-after" content="3 days">
+  <meta name="rating" content="general">
+
+  {% block social_meta %}
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.quikprof.com{{ request.get_full_path }}">
+  <meta property="og:title" content="{{ SITE_NAME }}">
+  <meta property="og:description" content="Shop action camera accessories, mounts, straps, waterproof cases, DSLR eyepieces, tripods and more at {{ SITE_NAME }}. Free shipping across India, COD available.">
+  <meta property="og:image" content="{% block og_image %}{% static 'logo.png' %}{% endblock %}">
+  <meta property="og:site_name" content="{{ SITE_NAME }}">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://www.quikprof.com{{ request.get_full_path }}">
+  <meta name="twitter:title" content="{{ SITE_NAME }}">
+  <meta name="twitter:description" content="Shop action camera accessories, mounts, straps, waterproof cases, DSLR eyepieces, tripods and more at {{ SITE_NAME }}. Free shipping across India, COD available.">
+  <meta name="twitter:image" content="{% static 'logo.png' %}">
+  {% endblock %}
+
+  <!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1468747907510701');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1468747907510701&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+ 
+  <!--BING WEBMASTER TOOL {AAK}  -->
+  <meta name="msvalidate.01" content="EEAACCDFEC1EFF54BE213237863541DD" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="{% static 'qp.png' %}">
+  <link rel="shortcut icon" type="image/x-icon" href="{% static 'qp.png' %}">
+  
+  <!-- Viewport and Mobile Optimizations -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="theme-color" content="#f59e0b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  
+  <!-- Preconnect for Performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  
+  <!-- Critical CSS and Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Enhanced Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+      colors: {
+        primary: {
+          50: '#eff6ff',  // Very Light Blue
+          100: '#dbeafe',
+          200: '#bfdbfe',
+          300: '#93c5fd',
+          400: '#60a5fa',
+          500: '#3b82f6', // Standard Blue
+          600: '#2563eb',
+          700: '#1d4ed8',
+          800: '#1e40af',
+          900: '#1e3a8a', // Deep Adidas Blue
+        }
+      },
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+            'scale-in': 'scaleIn 0.3s ease-out',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { transform: 'translateY(20px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            },
+            scaleIn: {
+              '0%': { transform: 'scale(0.95)', opacity: '0' },
+              '100%': { transform: 'scale(1)', opacity: '1' },
+            },
+          }
+        }
+      }
+    }
+  </script>
+  </style>
+  <!--Featured Categories Seciton Style-->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --sk-amber: #f59e0b;
+    --sk-gold: #fbbf24;
+  }
+
+  /* Swiper General Settings */
+  .categorySwiper {
+    padding: 10px 5px 30px 5px !important;
+    overflow: hidden !important;
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
+  }
+  .categorySwiper.swiper-initialized {
+    opacity: 1;
+  }
+
+  /* --- Premium Square Card Logic --- */
+  .sk-card-container {
+    width: 100%;
+    max-width: 280px; /* PC par size control ke liye */
+    margin: 0 auto;
+  }
+
+  .sk-square-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    cursor: pointer;
+  }
+
+  .sk-img-box {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .sk-cat-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+
+  /* Gradient Overlay */
+  .sk-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
+    z-index: 2;
+  }
+
+  /* Content Overlay */
+  .sk-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: clamp(12px, 4vw, 20px);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sk-cat-name-text {
+    color: #ffffff;
+    font-size: clamp(0.9rem, 2vw, 1.15rem);
+    font-weight: 800;
+    margin-bottom: clamp(6px, 2vw, 12px);
+    font-family: 'Inter', sans-serif;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    line-height: 1.2;
+  }
+
+  .sk-btn-mini {
+    background: linear-gradient(to right, var(--sk-gold), var(--sk-amber));
+    color: #000;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 10px;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: 0.3s;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+  }
+
+  /* --- Navigation Arrows (Desktop Only Overlap) --- */
+  .btn-nav-cat {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    z-index: 50;
+    border: 1px solid #eee;
+  }
+  .btn-nav-cat:hover {
+    background: var(--sk-amber);
+    color: #fff;
+    border-color: var(--sk-amber);
+    transform: translateY(-50%) scale(1.1);
+  }
+  .btn-prev-pos { left: -22px; }
+  .btn-next-pos { right: -22px; }
+
+  /* Hide arrows on mobile for cleaner look */
+  @media (max-width: 1024px) {
+    .btn-nav-cat { display: none; }
+  }
+
+  /* Hover States */
+  .sk-square-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+  }
+  .sk-square-card:hover .sk-cat-img {
+    transform: scale(1.1);
+  }
+</style>
+  <!-- Performance and SEO CSS -->
+  <style>
+    /* Critical CSS */
+    body { 
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    /* Loading states */
+    .loading-skeleton {
+      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+      background-size: 200% 100%;
+      animation: loading 1.5s infinite;
+    }
+    
+    @keyframes loading {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    
+    /* Text utilities */
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Focus styles for accessibility */
+    .focus\:ring-custom:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.5);
+    }
+    
+    /* Performance optimizations */
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    /* Aspect ratio utilities for images */
+    .aspect-square {
+      aspect-ratio: 1 / 1;
+    }
+    
+    .aspect-video {
+      aspect-ratio: 16 / 9;
+    }
+    
+    /* Mobile-first responsive design */
+    @media (max-width: 640px) {
+      /* Ensure all containers respect mobile width */
+      .max-w-7xl, .max-w-6xl, .max-w-5xl, .max-w-4xl {
+        max-width: 100vw;
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      
+      /* Responsive text scaling */
+      .text-4xl { font-size: 1.875rem; }
+      .text-5xl { font-size: 2.25rem; }
+      .text-6xl { font-size: 2.5rem; }
+    }
+    
+    /* Ultra-mobile optimization */
+    @media (max-width: 375px) {
+      .max-w-7xl, .max-w-6xl, .max-w-5xl, .max-w-4xl {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+      }
+    }
+
+    /* WhatsApp Floating Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #25D366;
+      color: white;
+      border-radius: 50px;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+      z-index: 1000;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .whatsapp-float:hover {
+      background-color: #128C7E;
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+    }
+
+    .whatsapp-float svg {
+      width: 32px;
+      height: 32px;
+      fill: white;
+    }
+
+    /* Mobile optimization for WhatsApp button */
+    @media (max-width: 768px) {
+      .whatsapp-float {
+        width: 56px;
+        height: 56px;
+        bottom: 16px;
+        right: 16px;
+      }
+
+      .whatsapp-float svg {
+        width: 28px;
+        height: 28px;
+      }
+    }
+
+    @media (max-width: 375px) {
+      .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        bottom: 12px;
+        right: 12px;
+      }
+
+      .whatsapp-float svg {
+        width: 26px;
+        height: 26px;
+      }
+    }
+
+    /* Instagram Embed Styles */
+    .instagram-embed-wrapper {
+      position: relative;
+      width: 100%;
+      height: 480px;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .instagram-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 12px;
+    }
+
+    /* Mobile adjustments for Instagram embeds */
+    @media (max-width: 768px) {
+      .instagram-embed-wrapper {
+        height: 520px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .instagram-embed-wrapper {
+        height: 500px;
+      }
+    }
+  </style>
+
+<!-- Google tag analytics (gtag.js){aak} -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9Q5SNBDXEV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9Q5SNBDXEV');
+</script>
+<!--Google tag analytics (gtag.js) {aak} end -->
+
+ <!-- Google tag for adword (gtag.js) {aak} -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-16783076747"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-16783076747');
+</script>
+ <!--Google tag for adword (gtag.js){aak} end -->
+
+<!-- Google Tag Manager {aak} -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5GQQ73VZ');</script>
+<!-- End Google Tag Manager {aak} end -->
+
+<!-- Clarity {aak}  -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "vtkp2wq5vk");
+</script>
+<!-- Clarity {aak} end -->
+
+
+
+  <!-- Organization Schema - Appears on all pages for brand recognition -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.quikprof.com/#organization",
+    "name": "{{ SITE_NAME }}",
+    "alternateName": "QuikProf India",
+    "url": "https://www.quikprof.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.quikprof.com{% static 'logo.png' %}",
+      "width": 512,
+      "height": 512
+    },
+    "image": "https://www.quikprof.com{% static 'logo.png' %}",
+    "description": "India's premium destination for action camera accessories, mounts, straps, waterproof cases, DSLR eyepieces, tripods and more. Fast delivery across India.",
+    "foundingDate": "2024",
+    "slogan": "Capture Every Moment",
+    "email": "{% if SITE_SETTINGS and SITE_SETTINGS.contact_email %}{{ SITE_SETTINGS.contact_email }}{% else %}support@quikprof.com{% endif %}",
+    "telephone": "{% if SITE_SETTINGS and SITE_SETTINGS.contact_phone %}{{ SITE_SETTINGS.contact_phone }}{% else %}+91-8799714226{% endif %}",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "IN",
+      "addressRegion": "India"
+    },
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "telephone": "{% if SITE_SETTINGS and SITE_SETTINGS.contact_phone %}{{ SITE_SETTINGS.contact_phone }}{% else %}+91-8799714226{% endif %}",
+        "contactType": "customer service",
+        "availableLanguage": ["English", "Hindi"],
+        "areaServed": "IN"
+      },
+      {
+        "@type": "ContactPoint",
+        "email": "{% if SITE_SETTINGS and SITE_SETTINGS.contact_email %}{{ SITE_SETTINGS.contact_email }}{% else %}support@quikprof.com{% endif %}",
+        "contactType": "customer support",
+        "availableLanguage": ["English", "Hindi"]
+      }
+    ],
+    "sameAs": [
+      "{% if SITE_SETTINGS and SITE_SETTINGS.instagram_url %}{{ SITE_SETTINGS.instagram_url }}{% else %}https://www.instagram.com/quikprof.com{% endif %}",
+      "{% if SITE_SETTINGS and SITE_SETTINGS.facebook_url %}{{ SITE_SETTINGS.facebook_url }}{% else %}https://www.facebook.com/quikprof.com{% endif %}"
+    ]
+  }
+  </script>
+
+  <!-- WebSite Schema with SearchAction - Enables Google Sitelinks Searchbox -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://www.quikprof.com/#website",
+    "name": "{{ SITE_NAME }}",
+    "alternateName": "QuikProf - Camera & Action Camera Accessories",
+    "url": "https://www.quikprof.com",
+    "publisher": {
+      "@id": "https://www.quikprof.com/#organization"
+    },
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://www.quikprof.com/shop/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    },
+    "inLanguage": "en-IN"
+  }
+  </script>
+
+  <!-- Page-specific structured data -->
+  {% block structured_data %}{% endblock %}
+
+</head>
+
+<body class="bg-gray-100 text-gray-900 flex flex-col min-h-screen">
+<!-- Google Tag Manager (noscript){aak}  -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5GQQ73VZ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) {aak} end-->
+
+<!-- Category Top Bar with Dynamic Taglines -->
+{% include 'store/includes/base/category_topbar.html' %}
+{% include 'store/includes/base/navbar.html' %}
+
+<!-- ✅ Optional full-width banner block -->
+{% block banner %}
+<!-- Use this block in your template to show full-width banners -->
+{% endblock %}
+
+<!-- Main Content Container -->
+<main class="flex-grow">
+  {% block content %}{% endblock %}
+</main>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/918799714226" 
+   target="_blank" 
+   rel="noopener noreferrer" 
+   class="whatsapp-float" 
+   aria-label="Chat on WhatsApp"
+   style="position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; background-color: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 9999; cursor: grab; touch-action: none; transition: none;">
+  
+  <svg style="width: 35px; height: 35px; fill: #ffffff;" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.39-1.39c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.23c-1.47 0-2.91-.39-4.17-1.12l-.3-.18-3.1.81.82-3.02-.19-.31c-.81-1.33-1.24-2.87-1.24-4.44 0-4.57 3.73-8.31 8.31-8.31 4.58 0 8.32 3.73 8.32 8.31 0 4.58-3.74 8.31-8.32 8.31zM17.15 15.1c-.25-.13-1.47-.72-1.7-.81-.23-.09-.39-.13-.56.13-.17.26-.64.81-.79.97-.15.16-.3.18-.55.05s-1.07-.39-2.04-1.26c-.75-.67-1.26-1.5-1.4-1.75-.14-.25-.01-.39.11-.51.12-.12.26-.31.39-.46.13-.15.17-.26.26-.44.08-.18.04-.34-.02-.48-.06-.14-.56-1.34-.76-1.84-.2-.5-.4-.43-.55-.43-.14 0-.3-.01-.46-.01-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.03s.65 2.36.74 2.49c.09.13 1.68 2.57 4.07 3.61.57.25 1.02.4 1.37.51.57.18 1.09.16 1.51.1.46-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.07-.11-.23-.17-.48-.3z"/>
+  </svg>
+</a>
+
+
+<!-- Premium Footer -->
+{% include 'store/includes/base/footer.html' %}
+
+
+</body>
+<!--what app move and fast script -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.querySelector(".whatsapp-float");
+  
+  // Inline styles for immediate performance
+  btn.style.cursor = "grab";
+  btn.style.touchAction = "none"; // Disables browser delay
+  btn.style.transition = "none";  // Ensures 0ms lag
+  btn.style.willChange = "transform"; // Prepares GPU
+
+  let dragging = false;
+  let xOffset = 0;
+  let yOffset = 0;
+  let startX, startY;
+
+  function start(e) {
+    dragging = true;
+    btn.style.cursor = "grabbing";
+    
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+    startX = clientX - xOffset;
+    startY = clientY - yOffset;
+  }
+
+  function move(e) {
+    if (!dragging) return;
+    if (e.cancelable) e.preventDefault();
+
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+    xOffset = clientX - startX;
+    yOffset = clientY - startY;
+
+    // Use translate3d for raw hardware speed (Bypasses layout engine)
+    btn.style.transform = `translate3d(${xOffset}px, ${yOffset}px, 0)`;
+  }
+
+  function stop() {
+    dragging = false;
+    btn.style.cursor = "grab";
+  }
+
+  // Desktop Listeners
+  btn.addEventListener("mousedown", start);
+  window.addEventListener("mousemove", move);
+  window.addEventListener("mouseup", stop);
+
+  // Mobile Listeners (Passive: false removes the 200ms touch delay)
+  btn.addEventListener("touchstart", start, { passive: false });
+  window.addEventListener("touchmove", move, { passive: false });
+  window.addEventListener("touchend", stop);
+});
+</script>
+</html>

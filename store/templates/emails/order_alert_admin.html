@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Order - QuikProf Admin</title>
+</head>
+<body style="margin:0; padding:0; background:#f1f5f9; font-family: Arial, Helvetica, sans-serif;">
+
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f1f5f9; padding: 40px 16px;">
+    <tr>
+      <td align="center">
+        <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px; width:100%; background:#ffffff; border-radius:12px; overflow:hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.08);">
+
+          <!-- HEADER -->
+          <tr>
+            <td style="background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%); padding: 28px 40px; border-bottom: 3px solid #2563eb;">
+              <table width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td>
+                    <div style="font-size:10px; font-weight:bold; text-transform:uppercase; letter-spacing:0.2em; color:#93c5fd; margin-bottom:6px;">QuikProf Admin</div>
+                    <h1 style="color:#ffffff; margin:0; font-size:20px; font-weight:800;">&#x1F6D2; New Order Received</h1>
+                    <p style="color:rgba(255,255,255,0.5); margin:6px 0 0; font-size:12px;">Order #{{ order.id }} &mdash; {{ order.created_at|date:"d M Y, H:i" }} IST</p>
+                  </td>
+                  <td align="right" valign="middle">
+                    <div style="background:#2563eb; color:#fff; font-size:18px; font-weight:900; padding:10px 18px; border-radius:6px; letter-spacing:0.05em;">
+                      &#8377;{{ order.total_amount }}
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- STATUS BANNER -->
+          <tr>
+            <td style="background:{% if order.status == 'paid' %}#16a34a{% elif order.payment_method == 'cod' %}#d97706{% else %}#2563eb{% endif %}; padding:10px 40px; text-align:center;">
+              <span style="color:#ffffff; font-size:12px; font-weight:bold; letter-spacing:0.15em; text-transform:uppercase;">
+                {% if order.status == 'paid' %}&#x2713; PAID
+                {% elif order.payment_method == 'cod' %}&#x1F4B5; CASH ON DELIVERY
+                {% else %}{{ order.status|upper }}{% endif %}
+              </span>
+            </td>
+          </tr>
+
+          <!-- BODY -->
+          <tr>
+            <td style="padding: 32px 40px;">
+
+              <!-- CUSTOMER + SHIPPING side by side -->
+              <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
+                <tr>
+                  <td width="48%" valign="top" style="background:#f8fafc; border:1px solid #e5e7eb; border-radius:8px; padding:16px 18px;">
+                    <div style="font-size:10px; font-weight:bold; text-transform:uppercase; letter-spacing:0.15em; color:#6b7280; margin-bottom:10px;">Customer</div>
+                    <div style="font-size:13px; color:#374151; line-height:1.8;">
+                      <strong>{{ order.full_name }}</strong><br>
+                      <a href="mailto:{{ order.email }}" style="color:#2563eb; text-decoration:none;">{{ order.email }}</a><br>
+                      <a href="tel:{{ order.phone_number }}" style="color:#2563eb; text-decoration:none;">{{ order.phone_number }}</a>
+                    </div>
+                  </td>
+                  <td width="4%"></td>
+                  <td width="48%" valign="top" style="background:#f8fafc; border:1px solid #e5e7eb; border-radius:8px; padding:16px 18px;">
+                    <div style="font-size:10px; font-weight:bold; text-transform:uppercase; letter-spacing:0.15em; color:#6b7280; margin-bottom:10px;">Ship To</div>
+                    <div style="font-size:13px; color:#374151; line-height:1.8;">
+                      {{ order.address_line_1 }}<br>
+                      {{ order.city }}, {{ order.state }}<br>
+                      PIN: {{ order.postal_code }}
+                    </div>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- ORDER ITEMS TABLE -->
+              <div style="font-size:10px; font-weight:bold; text-transform:uppercase; letter-spacing:0.15em; color:#6b7280; margin-bottom:10px;">Order Items</div>
+              <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px; border:1px solid #e5e7eb; border-radius:8px; overflow:hidden;">
+                <tr style="background:#f8fafc;">
+                  <th style="padding:10px 14px; text-align:left; font-size:10px; font-weight:bold; text-transform:uppercase; letter-spacing:0.1em; color:#6b7280; border-bottom:1px solid #e5e7eb;">Product</th>
+                  <th style="padding:10px 14px; text-align:center; font-size:10px; font-weight:bold; text-transform:uppercase; letter-spacing:0.1em; color:#6b7280; border-bottom:1px solid #e5e7eb; width:60px;">Qty</th>
+                  <th style="padding:10px 14px; text-align:right; font-size:10px; font-weight:bold; text-transform:uppercase; letter-spacing:0.1em; color:#6b7280; border-bottom:1px solid #e5e7eb; width:90px;">Price</th>
+                </tr>
+                {% for item in order.items.all %}
+                <tr style="border-bottom:1px solid #f3f4f6;">
+                  <td style="padding:11px 14px; font-size:13px; color:#374151;">{{ item.product.get_display_title }}</td>
+                  <td style="padding:11px 14px; text-align:center; font-size:13px; color:#374151;">{{ item.quantity }}</td>
+                  <td style="padding:11px 14px; text-align:right; font-size:13px; color:#374151;">&#8377;{{ item.price }}</td>
+                </tr>
+                {% endfor %}
+                {% if order.discount_amount > 0 %}
+                <tr>
+                  <td colspan="2" style="padding:8px 14px; font-size:13px; color:#16a34a;">Discount</td>
+                  <td style="padding:8px 14px; text-align:right; font-size:13px; color:#16a34a;">-&#8377;{{ order.discount_amount }}</td>
+                </tr>
+                {% endif %}
+                <tr>
+                  <td colspan="2" style="padding:8px 14px; font-size:13px; color:#374151;">Shipping</td>
+                  <td style="padding:8px 14px; text-align:right; font-size:13px; color:#374151;">{% if order.shipping_amount > 0 %}&#8377;{{ order.shipping_amount }}{% else %}Free{% endif %}</td>
+                </tr>
+                <tr>
+                  <td colspan="2" style="padding:8px 14px; font-size:13px; color:#374151;">GST (18%)</td>
+                  <td style="padding:8px 14px; text-align:right; font-size:13px; color:#374151;">&#8377;{{ order.gst_amount }}</td>
+                </tr>
+                <tr>
+                  <td colspan="2" style="padding:8px 14px; font-size:13px; color:#374151;">Logistics Charges</td>
+                  <td style="padding:8px 14px; text-align:right; font-size:13px; color:#374151;">&#8377;{{ order.logistics_amount }}</td>
+                </tr>
+                <tr style="background:#f8fafc; border-top:2px solid #e5e7eb;">
+                  <td colspan="2" style="padding:12px 14px; font-size:14px; font-weight:bold; color:#111827;">Total</td>
+                  <td style="padding:12px 14px; text-align:right; font-size:15px; font-weight:bold; color:#2563eb;">&#8377;{{ order.total_amount }}</td>
+                </tr>
+              </table>
+
+              <!-- COD NOTE -->
+              {% if order.payment_method == 'cod' and order.cod_remaining_amount %}
+              <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
+                <tr>
+                  <td style="background:#fef3c7; border-left:4px solid #d97706; border-radius:0 8px 8px 0; padding:12px 16px;">
+                    <p style="margin:0; font-size:13px; color:#92400e; font-weight:600;">
+                      &#x1F4B5; COD Order &mdash; Advance &#8377;100 paid online. Customer pays &#8377;{{ order.cod_remaining_amount }} at delivery.
+                    </p>
+                  </td>
+                </tr>
+              </table>
+              {% endif %}
+
+              <!-- VIEW IN ADMIN -->
+              <div style="text-align:center;">
+                <a href="https://www.quikprof.com/admin/store/order/{{ order.id }}/change/"
+                   style="display:inline-block; background:#0f172a; color:#ffffff; text-decoration:none; font-size:12px; font-weight:bold; letter-spacing:0.1em; text-transform:uppercase; padding:12px 28px; border-radius:6px; border:1px solid #2563eb;">
+                  View Order in Admin &rarr;
+                </a>
+              </div>
+
+            </td>
+          </tr>
+
+          <!-- FOOTER -->
+          <tr>
+            <td style="background:#0f172a; padding:16px 40px; text-align:center;">
+              <p style="margin:0; font-size:11px; color:rgba(255,255,255,0.3); letter-spacing:0.08em;">
+                QuikProf Admin Alert &mdash; Do not reply to this email
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

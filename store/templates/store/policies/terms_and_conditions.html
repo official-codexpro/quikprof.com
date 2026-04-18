@@ -1,0 +1,83 @@
+{% extends 'store/base.html' %}
+{% block title %}Terms & Conditions - {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Terms and Conditions for using QuikProf. Read before placing an order.{% endblock %}
+
+{% block content %}
+<div class="bg-gray-50 py-10 md:py-16 min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6">
+
+    <nav class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-gray-400 mb-8">
+      <a href="/" class="hover:text-blue-600 transition">Home</a>
+      <span class="text-gray-300">/</span>
+      <span class="text-gray-600">Terms &amp; Conditions</span>
+    </nav>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+      <div class="p-6 sm:p-10 md:p-14">
+
+        <!-- Hero -->
+        <div class="rounded-xl p-8 md:p-10 mb-10 relative overflow-hidden" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);">
+          <div class="absolute top-[-60px] right-[-60px] w-[200px] h-[200px] rounded-full" style="background: rgba(37,99,235,0.15);"></div>
+          <span class="inline-block bg-blue-900/50 border border-blue-700/50 text-blue-300 text-[10px] font-bold uppercase tracking-[0.2em] px-3 py-1 rounded-full mb-4 relative z-10">Legal</span>
+          <h1 class="text-2xl md:text-3xl font-extrabold text-white uppercase tracking-widest mb-2 relative z-10">Terms &amp; Conditions</h1>
+          <p class="text-white/50 text-sm relative z-10">Last updated: March 2026 &middot; Governing law: India</p>
+        </div>
+
+        <p class="text-gray-600 text-sm leading-relaxed mb-6">By using <strong>www.quikprof.com</strong>, you agree to these Terms &amp; Conditions. Please read them carefully before placing an order or using any part of our site.</p>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">1. About QuikProf</h2>
+        <p class="text-sm text-gray-600 leading-relaxed mb-6">QuikProf is an Indian e-commerce store specializing in camera and action camera accessories. We are based in India and all transactions are in Indian Rupees (INR).</p>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">2. Orders &amp; Pricing</h2>
+        <ul class="list-disc pl-5 space-y-2 text-sm text-gray-600 leading-relaxed mb-6">
+          <li>All prices are listed in INR and inclusive of applicable taxes.</li>
+          <li>We reserve the right to change prices at any time without prior notice.</li>
+          <li>Placing an order constitutes an offer to purchase &mdash; it is confirmed only after payment is received and you receive an order confirmation email.</li>
+          <li>We reserve the right to cancel any order due to pricing errors, stock unavailability, or suspected fraud.</li>
+        </ul>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">3. Payment</h2>
+        <ul class="list-disc pl-5 space-y-2 text-sm text-gray-600 leading-relaxed mb-6">
+          <li>We accept UPI, credit/debit cards, net banking, and Cash on Delivery (COD) where available.</li>
+          <li>COD orders require a &#8377;100 advance payment at checkout to confirm the order.</li>
+          <li>Payments are processed through PhonePe. We are not responsible for failures caused by the payment gateway.</li>
+        </ul>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">4. Shipping</h2>
+        <p class="text-sm text-gray-600 leading-relaxed mb-6">Please refer to our <a href="{% url 'shipping_policy' %}" class="text-blue-600 underline">Shipping Policy</a> for delivery timelines, charges, and COD availability by region.</p>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">5. Returns &amp; Refunds</h2>
+        <p class="text-sm text-gray-600 leading-relaxed mb-6">Please refer to our <a href="{% url 'return_policy' %}" class="text-blue-600 underline">Return &amp; Refund Policy</a> for complete details on how to initiate a return.</p>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">6. Product Compatibility</h2>
+        <p class="text-sm text-gray-600 leading-relaxed mb-6">Camera accessories are listed with compatibility information (camera model, phone model, etc.). It is the buyer's responsibility to verify compatibility before purchase. QuikProf is not liable for purchases made without checking compatibility.</p>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">7. Intellectual Property</h2>
+        <p class="text-sm text-gray-600 leading-relaxed mb-6">All content on this website &mdash; including images, logos, text, and design &mdash; is the property of QuikProf. Unauthorized reproduction or commercial use is prohibited.</p>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">8. Limitation of Liability</h2>
+        <p class="text-sm text-gray-600 leading-relaxed mb-6">QuikProf's maximum liability for any claim arising from a purchase is limited to the order value. We are not liable for indirect, incidental, or consequential damages.</p>
+
+        <div class="bg-blue-50 border-l-4 border-blue-600 rounded-r-lg px-5 py-4 my-6">
+          <p class="text-blue-800 text-sm font-semibold m-0">These terms are governed by the laws of India. Any disputes shall be subject to the jurisdiction of courts in India.</p>
+        </div>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">9. Contact</h2>
+        <p class="text-sm text-gray-600 leading-relaxed">Questions about these terms? Email us at <a href="mailto:support@quikprof.com" class="text-blue-600 underline">support@quikprof.com</a> or visit our <a href="{% url 'contact_us' %}" class="text-blue-600 underline">Contact page</a>.</p>
+
+      </div>
+
+      <div class="border-t border-gray-100 bg-gray-50 px-6 sm:px-10 md:px-14 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <span class="text-xs text-gray-400 font-medium">&copy; 2026 QuikProf. All rights reserved.</span>
+        <div class="flex items-center gap-4 text-xs font-semibold text-gray-400">
+          <a href="{% url 'privacy_policy' %}" class="hover:text-blue-600 transition">Privacy</a>
+          <a href="{% url 'terms_and_conditions' %}" class="text-blue-600">Terms</a>
+          <a href="{% url 'return_policy' %}" class="hover:text-blue-600 transition">Returns</a>
+          <a href="{% url 'shipping_policy' %}" class="hover:text-blue-600 transition">Shipping</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

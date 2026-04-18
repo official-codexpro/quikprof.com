@@ -1,0 +1,84 @@
+{% extends 'store/base.html' %}
+{% block title %}Privacy Policy - {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Read QuikProf's Privacy Policy to understand how we collect, use, and protect your personal data.{% endblock %}
+
+{% block content %}
+<div class="bg-gray-50 py-10 md:py-16 min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6">
+
+    <nav class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-gray-400 mb-8">
+      <a href="/" class="hover:text-blue-600 transition">Home</a>
+      <span class="text-gray-300">/</span>
+      <span class="text-gray-600">Privacy Policy</span>
+    </nav>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+      <div class="p-6 sm:p-10 md:p-14">
+
+        <!-- Hero -->
+        <div class="rounded-xl p-8 md:p-10 mb-10 relative overflow-hidden" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);">
+          <div class="absolute top-[-60px] right-[-60px] w-[200px] h-[200px] rounded-full" style="background: rgba(37,99,235,0.15);"></div>
+          <span class="inline-block bg-blue-900/50 border border-blue-700/50 text-blue-300 text-[10px] font-bold uppercase tracking-[0.2em] px-3 py-1 rounded-full mb-4 relative z-10">Legal</span>
+          <h1 class="text-2xl md:text-3xl font-extrabold text-white uppercase tracking-widest mb-2 relative z-10">Privacy Policy</h1>
+          <p class="text-white/50 text-sm relative z-10">Last updated: March 2026 &middot; Effective immediately</p>
+        </div>
+
+        <p class="text-gray-600 text-sm leading-relaxed mb-6">Welcome to <strong>QuikProf (www.quikprof.com)</strong>. We are committed to protecting your privacy. This policy explains what information we collect, how we use it, and your rights.</p>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">1. Information We Collect</h2>
+        <ul class="list-disc pl-5 space-y-2 text-sm text-gray-600 leading-relaxed mb-6">
+          <li><strong>Account Information:</strong> Name, email address, phone number when you register or place an order.</li>
+          <li><strong>Order &amp; Payment:</strong> Shipping address and order history. Payment is processed securely by PhonePe &mdash; we do not store card or UPI details.</li>
+          <li><strong>Usage Data:</strong> Pages visited, browser type, IP address, and device information via server logs.</li>
+          <li><strong>Communications:</strong> Messages you send via the contact form or community marketplace.</li>
+        </ul>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">2. How We Use Your Information</h2>
+        <ul class="list-disc pl-5 space-y-2 text-sm text-gray-600 leading-relaxed mb-6">
+          <li>To process and fulfill your orders and send order confirmations.</li>
+          <li>To send shipping updates and delivery notifications.</li>
+          <li>To respond to your queries and provide customer support.</li>
+          <li>To improve our website, products, and services.</li>
+          <li>To send promotional emails (you can unsubscribe at any time).</li>
+        </ul>
+
+        <div class="bg-blue-50 border-l-4 border-blue-600 rounded-r-lg px-5 py-4 my-6">
+          <p class="text-blue-800 text-sm font-semibold m-0">We never sell, rent, or trade your personal information to third parties for their marketing purposes.</p>
+        </div>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">3. Payment Security</h2>
+        <p class="text-sm text-gray-600 leading-relaxed mb-6">All payments on QuikProf are processed through <strong>PhonePe</strong>, a PCI-DSS compliant payment gateway. We do not store any sensitive payment information on our servers.</p>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">4. Cookies</h2>
+        <p class="text-sm text-gray-600 leading-relaxed mb-6">We use cookies to maintain your session (cart, login state) and understand site usage. You can disable cookies in your browser settings, but some features may not work correctly.</p>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">5. Data Retention</h2>
+        <p class="text-sm text-gray-600 leading-relaxed mb-6">We retain your order and account data for up to 5 years as required by Indian tax and accounting laws. You may request deletion of your account data by contacting us.</p>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">6. Your Rights</h2>
+        <ul class="list-disc pl-5 space-y-2 text-sm text-gray-600 leading-relaxed mb-6">
+          <li>Access the personal data we hold about you.</li>
+          <li>Request correction of inaccurate data.</li>
+          <li>Request deletion of your account and associated data.</li>
+          <li>Withdraw consent for marketing communications at any time.</li>
+        </ul>
+
+        <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600 mt-10 mb-3 pb-2 border-b-2 border-gray-100">7. Contact Us</h2>
+        <p class="text-sm text-gray-600 leading-relaxed">For any privacy-related queries, email us at <a href="mailto:support@quikprof.com" class="text-blue-600 underline">support@quikprof.com</a> or visit our <a href="{% url 'contact_us' %}" class="text-blue-600 underline">Contact page</a>.</p>
+
+      </div>
+
+      <div class="border-t border-gray-100 bg-gray-50 px-6 sm:px-10 md:px-14 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <span class="text-xs text-gray-400 font-medium">&copy; 2026 QuikProf. All rights reserved.</span>
+        <div class="flex items-center gap-4 text-xs font-semibold text-gray-400">
+          <a href="{% url 'privacy_policy' %}" class="text-blue-600">Privacy</a>
+          <a href="{% url 'terms_and_conditions' %}" class="hover:text-blue-600 transition">Terms</a>
+          <a href="{% url 'return_policy' %}" class="hover:text-blue-600 transition">Returns</a>
+          <a href="{% url 'shipping_policy' %}" class="hover:text-blue-600 transition">Shipping</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
